@@ -1,0 +1,24 @@
+defaults:
+  - lewm
+  - override model: mixedwm
+  - _self_
+
+output_model_name: mixedwm
+
+# Whitening needs many more latents per batch than dimensions: 256 x 4 frames for 64 dims.
+# Train the LeWM baselines at the same size: python train.py embed_dim=64 loader.batch_size=256 trainer.max_epochs=10
+embed_dim: 64
+
+loader:
+  batch_size: 256
+
+trainer:
+  max_epochs: 10
+
+loss:
+  sigreg:
+    weight: 0.0
+
+# read_shape.py only
+policy: null # checkpoint to read, relative to $STABLEWM_HOME/checkpoints
+windows: 50000

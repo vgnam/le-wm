@@ -12,6 +12,8 @@ train_split: 0.9
 seed: 3072
 img_size: 224
 embed_dim: 192
+encoder_dim: 192 # width of ViT-Tiny and of the predictor
+init_from: null # path of a .pt state dict to start from
 history_size: 3
 
 trainer:

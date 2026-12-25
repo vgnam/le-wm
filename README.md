@@ -72,6 +72,27 @@ Checkpoints are saved to `$STABLEWM_HOME` upon completion.
 
 For baseline scripts, see the stable-worldmodel [scripts](https://github.com/galilai-group/stable-worldmodel/tree/main/scripts/train) folder.
 
+## MixedWM (Whiten, Read, Shape)
+
+`mixedwm.py` is LeWM without SIGReg. The latent is whitened inside `encode`, the circles it contains are read
+after training (`shape.py`), and rollouts then keep those circles at their radius and measure distances along them.
+
+```bash
+# 1. Whiten: 64 dims, batch 256, 10 epochs, prediction loss only
+python train.py --config-name=mixedwm data=pusht
+# 2. Read: calibrate on training windows, find the circles, write <run>-whiten and <run>-shape
+python read_shape.py policy=mixedwm/weights_epoch_10.pt data=pusht
+# 3. Shape, arm (a): same weights, shape used at inference only
+python eval.py --config-name=pusht.yaml policy=mixedwm-whiten
+python eval.py --config-name=pusht.yaml policy=mixedwm-shape
+#    Shape, arm (b): train on with arc-length loss on the circles
+python train.py --config-name=mixedwm data=pusht output_model_name=mixedwm-b init_from=/path/to/mixedwm-shape/weights.pt
+```
+
+LeWM at the same size: `python train.py embed_dim=64 loader.batch_size=256 trainer.max_epochs=10`.
+Tests: `python -m pytest tests`. Toy with known shapes: `python toy/rooms.py torus` (or `tube`, `flat`).
+The theory is proved in Lean 4 / Mathlib under `lean/` (`lake exe cache get && lake build`). Theorems 3 and 7 assume the spectral decomposition of the noise (`NoiseModel`), which Mathlib does not have for spheres.
+
 ## Planning
 
 Evaluation configs live under `config/eval/`. Set the `policy` field to the checkpoint path **relative to `$STABLEWM_HOME`**, without the `_object.ckpt` suffix:

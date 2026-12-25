@@ -54,6 +54,9 @@ class JEPA(nn.Module):
         preds = rearrange(preds, "(b t) d -> b t d", b=emb.size(0))
         return preds
 
+    def prediction_loss(self, pred, target):
+        return (pred - target).pow(2).mean()
+
     ####################
     ## Inference only ##
     ####################

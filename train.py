@@ -36,9 +36,11 @@ def lejepa_forward(self, batch, stage, cfg):
     pred_emb = self.model.predict(ctx_emb, ctx_act) # pred
 
     # LeWM loss
-    output["pred_loss"] = (pred_emb - tgt_emb).pow(2).mean()
-    output["sigreg_loss"]= self.sigreg(emb.transpose(0, 1))
-    output["loss"] = output["pred_loss"] + lambd * output["sigreg_loss"]  
+    output["pred_loss"] = self.model.prediction_loss(pred_emb, tgt_emb)
+    output["loss"] = output["pred_loss"]
+    if lambd > 0:  # MixedWM whitens in `encode` and has no regularizer
+        output["sigreg_loss"] = self.sigreg(emb.transpose(0, 1))
+        output["loss"] = output["loss"] + lambd * output["sigreg_loss"]
 
     losses_dict = {f"{stage}/{k}": v.detach() for k, v in output.items() if "loss" in k}
     self.log_dict(losses_dict, on_step=True, sync_dist=True)
@@ -83,6 +85,8 @@ def run(cfg):
     ##############################
 
     world_model = hydra.utils.instantiate(cfg.model)
+    if cfg.init_from:  # continue from a checkpoint, e.g. one whose shape has been read
+        world_model.load_state_dict(torch.load(cfg.init_from, map_location="cpu"))
 
     optimizers = {
         'model_opt': {

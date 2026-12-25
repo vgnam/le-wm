@@ -1,0 +1,11 @@
+defaults:
+  - lewm
+  - _self_
+
+_target_: mixedwm.MixedWM
+
+whiten:
+  _target_: mixedwm.Whiten
+  dim: ${embed_dim}
+  eps: 1.0e-4
+  momentum: 0.01

@@ -12,7 +12,7 @@ predictor:
   _target_: module.ARPredictor
   num_frames: ${history_size}
   input_dim: ${embed_dim}
-  hidden_dim: ${embed_dim}
+  hidden_dim: ${encoder_dim}
   output_dim: ${embed_dim}
   depth: 6
   heads: 16
@@ -28,7 +28,7 @@ action_encoder:
 
 projector:
   _target_: module.MLP
-  input_dim: ${embed_dim}
+  input_dim: ${encoder_dim}
   output_dim: ${embed_dim}
   hidden_dim: 2048
   norm_fn:
