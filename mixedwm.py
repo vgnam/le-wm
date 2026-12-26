@@ -20,10 +20,16 @@ class Whiten(nn.Module):
 
     train(): batch statistics (gradient flows through them); a running estimate is tracked.
     eval():  stored statistics, so planning is deterministic. Call `calibrate` before evaluating.
+
+    With `running`, train() returns the latent whitened by the running estimate, so the coordinates do not jump from
+    batch to batch (batch renormalisation, for a full covariance): the batch-whitened latent is moved to the running
+    coordinates by a map without gradient. The gradient is that of batch whitening, so shrinking the latent still
+    gains nothing; the batch covariance is I only on average.
     """
 
-    def __init__(self, dim, eps=1e-4, momentum=0.01):
+    def __init__(self, dim, eps=1e-4, momentum=0.01, running=False):
         super().__init__()
+        self.running, self.seen = running, 0
         self.eps = eps
         self.momentum = momentum
         self.register_buffer("mean", torch.zeros(dim))
@@ -46,11 +52,21 @@ class Whiten(nn.Module):
                     )
                 mean, cov = moments(y)
                 with torch.no_grad():
-                    self.mean.lerp_(mean, self.momentum)
-                    self.cov.lerp_(cov, self.momentum)
+                    self.seen += 1
+                    # the running mode averages all batches so far until 1 / momentum of them were seen
+                    m = max(self.momentum, 1 / self.seen) if self.running else self.momentum
+                    self.mean.lerp_(mean, m)
+                    self.cov.lerp_(cov, m)
             else:
                 mean, cov = self.mean, self.cov
-            out = torch.linalg.solve_triangular(self._cholesky(cov), (y - mean).T, upper=False).T
+            chol = self._cholesky(cov)
+            out = torch.linalg.solve_triangular(chol, (y - mean).T, upper=False).T
+            if self.training and self.running:
+                with torch.no_grad():
+                    to_running = torch.linalg.solve_triangular(
+                        self._cholesky(self.cov), torch.cat([chol, (mean - self.mean)[:, None]], 1), upper=False
+                    )
+                out = out @ to_running[:, :-1].T + to_running[:, -1]
         return out.reshape(z.shape)
 
     @torch.no_grad()

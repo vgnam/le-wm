@@ -69,6 +69,28 @@ def test_whiten_eval_matches_train_after_calibration():
     assert torch.allclose(w.eval()(z), y, atol=1e-3)
 
 
+def test_running_whitening_is_steadier_and_does_not_reward_shrinking():
+    g = torch.Generator().manual_seed(0)
+    mix = torch.randn(DIM, DIM, generator=g) + 2 * EYE
+    batches = [torch.randn(8 * DIM, DIM, generator=g) @ mix for _ in range(300)]
+    steady, plain = Whiten(DIM, running=True), Whiten(DIM)
+    for z in batches:
+        steady(z), plain(z)
+    exact = Whiten(DIM)
+    exact.calibrate(torch.cat(batches))
+    exact.eval()
+    error = lambda w: sum((w(z) - exact(z)).pow(2).mean() for z in batches[-20:])
+    assert error(steady) < 0.2 * error(plain)
+    y = steady(batches[0])  # the value is the one of the stored statistics
+    assert torch.allclose(y, steady.eval()(batches[0]), atol=1e-3)
+    steady.train()
+    # a loss that shrinking would lower has no gradient along the scale, also when the statistics lag behind
+    for lag in (1.0, 0.3, 3.0):
+        scale = torch.ones((), requires_grad=True)
+        steady(scale * lag * torch.cat(batches)).var(0).mean().backward()
+        assert scale.grad.abs() < 1e-2
+
+
 def test_whiten_refuses_small_batches_and_leaves_autocast():
     with pytest.raises(ValueError):
         Whiten(192)(torch.randn(512, 192))
