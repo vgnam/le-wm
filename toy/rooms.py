@@ -111,13 +111,15 @@ def fit(x, y):
 
 
 @torch.no_grad()
-def rollout_errors(model, room, probe, gen, n=2000):
+def rollout_errors(model, room, probe, gen, n=2000, correction=None):
     """Per-trajectory squared error of the decoded position against the noise-free trajectory, at each horizon."""
     x, a = windows(room, n, max(HORIZONS), gen, noise=0.0)
     emb = model.encode(dict(pixels=render(room, x[:, :1])))["emb"]
     out = {}
     for t in range(max(HORIZONS)):
         emb = model.predict(emb, a[:, t : t + 1])
+        if correction is not None:
+            emb = correction(emb)
         if t + 1 in HORIZONS:
             decoded = emb[:, 0] @ probe[:-1] + probe[-1]
             out[t + 1] = (decoded - coords(room, x[:, t + 1])).pow(2).sum(-1)
