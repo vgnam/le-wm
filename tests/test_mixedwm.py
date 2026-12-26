@@ -198,6 +198,15 @@ def test_set_shape_rejects_bad_input():
 # ---------------------------------------------------------------- read
 
 
+@torch.no_grad()
+def test_read_under_calibration_no_grad():
+    a = torch.arange(128) * (2 * math.pi / 128)
+    y = 2**0.5 * torch.stack([a.cos(), a.sin()], 1)
+    shape = read_shape(y, torch.zeros_like(y), restarts=2, steps=3, n_fit=64, n_score=64)
+    assert shape.n_circles == 1
+    assert not torch.is_grad_enabled()
+
+
 def test_count_by_gap():
     assert count_by_gap([0.001, 0.002, 0.3]) == 2
     assert count_by_gap([0.001, 0.02]) == 1

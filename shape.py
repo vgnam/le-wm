@@ -40,8 +40,11 @@ def plane_scores(p, q):
     return torch.einsum("nk,rki->rni", p, q).pow(2).sum(-1).var(1) / 4
 
 
+@torch.enable_grad()
 def pursue(p, restarts=128, steps=400, n_fit=6000, n_score=20000, seed=0):
     """Planes with the most constant radius, best first. The score is measured on points not used for the fit."""
+    # Calibration runs under no_grad. Only the search variables need gradients.
+    p = p.detach()
     gen = torch.Generator().manual_seed(seed)
     perm = torch.randperm(len(p), generator=gen).to(p.device)
     fit, held_out = p[perm[:n_fit]], p[perm[n_fit : n_fit + n_score]]

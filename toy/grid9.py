@@ -70,8 +70,7 @@ def calibrate_and_read(model, data, batch=2048):
         y.append(z)
         residual.append(model.encode(x1) - model.predict(z, action))
     y, residual = torch.cat(y), torch.cat(residual)
-    with torch.enable_grad():
-        shape = read_shape(y, residual)
+    shape = read_shape(y, residual)
     return shape, len(torch.unique(y.round(decimals=2), dim=0))
 
 
@@ -109,6 +108,7 @@ def main():
 
     for arm, n_circles in (("whiten", 0), ("shape", shape.n_circles)):
         if arm == "shape" and n_circles == 0:
+            print("Skipping Shape: Read found no accepted circles. Shape equals Whiten.", flush=True)
             break
         model.set_shape(shape.basis, n_circles)
         torch.save({**ckpt, "model": model.state_dict()}, run / f"{arm}.pt")

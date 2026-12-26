@@ -65,6 +65,7 @@ def main():
 
     for arm, n_circles in (("whiten", 0), ("shape", shape.n_circles)):
         if arm == "shape" and n_circles == 0:
+            print("Skipping Shape: Read found no accepted circles. Shape equals Whiten.", flush=True)
             break
         model.set_shape(shape.basis, n_circles)
         torch.save({**ckpt, "model": model.state_dict()}, run / f"{arm}.pt")
