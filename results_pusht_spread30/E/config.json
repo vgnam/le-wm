@@ -1,0 +1,53 @@
+{
+  "args": {
+    "level": "pusht",
+    "data": "pusht_data/pusht64",
+    "out": "/home/gx10/projects/mixedwm/nano/spread30.UIeL44b6/runs/E",
+    "seed": 1,
+    "epochs": 30,
+    "batch_size": 1024,
+    "lr": 0.001,
+    "weight_decay": 0.05,
+    "warmup_epochs": 1,
+    "sigreg_weight": 0.025,
+    "sigreg_projections": 1024,
+    "latent": 64,
+    "enc_hidden": 512,
+    "pred_hidden": 1024,
+    "no_amp": false,
+    "action_dim": 10
+  },
+  "geometry": {
+    "blocks": 8,
+    "bound": 0.1,
+    "flat": false,
+    "balanced": false,
+    "initial": [
+      -0.029999999329447746,
+      -0.02142857387661934,
+      -0.012857145629823208,
+      -0.00428571505472064,
+      0.00428571505472064,
+      0.012857145629823208,
+      0.02142857387661934,
+      0.029999999329447746
+    ]
+  },
+  "amp": true,
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GB10",
+  "data_source": {
+    "prepared": "pusht64",
+    "from": "pusht_expert_train.h5"
+  },
+  "parameters": 4015688,
+  "train_rows": 410006,
+  "steps_per_epoch": 400,
+  "objective": {
+    "name": "spread",
+    "spectral_weight": 0.025,
+    "ridge": 0.001,
+    "spread_weight": 1.0
+  },
+  "diagnostics": true
+}

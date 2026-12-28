@@ -1,0 +1,6 @@
+{
+  "path": "grid9E32.YsqaIwTS/runs/l3_s1/epoch30.pt",
+  "params": 1302792,
+  "sha256": "dffb8fd104dfb69d18248f4650969da6e75d799713fad4b93ce45b7af48f0b0d",
+  "val_probe_l1": 0.6372297987941442
+}

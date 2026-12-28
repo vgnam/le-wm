@@ -1,0 +1,10 @@
+{
+  "sha256": "b6b0e4289b9881a98d8eaa41fd191c0d8c85570064e23bffa31a146f0f5aa136",
+  "metric_sha256": "1b883d402243000c636062966a414d3b29e17ee508b536a74b354c9531f087cb",
+  "params": 1302625,
+  "metric_params": 2752,
+  "val_probe_l1": 0.6036179696930123,
+  "solved": 35,
+  "equal": 32,
+  "h8": 0.3119090795516968
+}

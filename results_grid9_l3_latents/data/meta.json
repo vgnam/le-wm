@@ -1,0 +1,92 @@
+{
+  "source": {
+    "repo_id": "CleanJepa/grid9-l3-push",
+    "filename": "grid_l3.h5",
+    "revision": "626782d8c441abb42b3b3b93e0603a96e24d137b"
+  },
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GB10",
+  "episodes": 100,
+  "frames": 6000,
+  "unique": 1703,
+  "sample": 1000,
+  "windows": 5200,
+  "display": 160,
+  "horizons": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "models": {
+    "mixed1": {
+      "path": "grid9E32.YsqaIwTS/runs/l3_s1/epoch30.pt",
+      "sha256": "dffb8fd104dfb69d18248f4650969da6e75d799713fad4b93ce45b7af48f0b0d",
+      "params": 1302792,
+      "curvature": [
+        -0.018198169767856598,
+        -0.011108695529401302,
+        -0.008800131268799305,
+        -0.0005180551088415086,
+        0.0037987863179296255,
+        0.004362662322819233,
+        0.009711537510156631,
+        0.01898857019841671
+      ]
+    },
+    "nano1": {
+      "path": "runs/l3_s1/model.pt",
+      "sha256": "52cdef2d01742df3d888a9a2ea8f784f42cc9233bd61c2eb0bc516b3d1159d22",
+      "params": 4007488,
+      "curvature": [
+        0.0
+      ]
+    },
+    "mixed2": {
+      "path": "grid9E32.YsqaIwTS/runs/l3_s2/epoch30.pt",
+      "sha256": "8a299d9cf84bc63f0434d2123abb475a34b7a7d3b92e497f6b0d81156f8db9f8",
+      "params": 1302792,
+      "curvature": [
+        -0.018617955967783928,
+        -0.013067609630525112,
+        -0.00610674312338233,
+        -0.0024673212319612503,
+        0.002921656472608447,
+        0.006455069873481989,
+        0.01165290828794241,
+        0.018656371161341667
+      ]
+    },
+    "nano2": {
+      "path": "runs/l3_s2/model.pt",
+      "sha256": "8d526647c7c3521abe897957d8bdc1e63d1c0a7de95faf81f3b0ac18c013b35a",
+      "params": 4007488,
+      "curvature": [
+        0.0
+      ]
+    },
+    "mixed3": {
+      "path": "grid9E32.YsqaIwTS/runs/l3_s3/epoch30.pt",
+      "sha256": "142226cd5498ae1bc731cfc7ca991da2709ef8fd95f7352f35268fa4b34d00db",
+      "params": 1302792,
+      "curvature": [
+        -0.01844620332121849,
+        -0.012561775743961334,
+        -0.008017758838832378,
+        -0.00275105657055974,
+        0.0036139660514891148,
+        0.008108217269182205,
+        0.012668760493397713,
+        0.0170616302639246
+      ]
+    },
+    "nano3": {
+      "path": "runs/l3_s3/model.pt",
+      "sha256": "77ca84363ab987c9348b37a8b0e99cf08be019a865f72470329024a45b6bca16",
+      "params": 4007488,
+      "curvature": [
+        0.0
+      ]
+    }
+  }
+}

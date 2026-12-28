@@ -1,0 +1,6 @@
+{
+  "path": "/home/gx10/projects/mixedwm/nano/mixpredL3.vC5ohhWv/runs/l3_s2/epoch30.pt",
+  "params": 1302792,
+  "sha256": "66859efdb268d7e727987aa26fb5da5ed032ecce0be195087de4dfd6f34f9d63",
+  "val_probe_l1": 0.7290659541947732
+}

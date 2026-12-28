@@ -1,0 +1,73 @@
+{
+  "args": {
+    "level": "l5",
+    "data": null,
+    "out": "/home/gx10/projects/mixedwm/nano/gridK12.IZf4HLVB/runs/k1/l5_s1",
+    "seed": 1,
+    "epochs": 30,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.05,
+    "warmup_epochs": 1,
+    "sigreg_weight": 0.0,
+    "sigreg_projections": 1024,
+    "latent": 32,
+    "enc_hidden": 128,
+    "pred_hidden": 256,
+    "no_amp": false,
+    "action_dim": 2
+  },
+  "amp": true,
+  "data_source": {
+    "repo_id": "CleanJepa/grid9-l5-wind",
+    "filename": "grid_l5.h5",
+    "revision": "37b085065b4acb84ec26d4041e9e41fd3530b45e"
+  },
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GB10",
+  "parameters": 1302610,
+  "predictor": {
+    "name": "shared",
+    "heads": 4,
+    "width": 64,
+    "hidden": [
+      224,
+      184
+    ],
+    "params": 83313
+  },
+  "objective": {
+    "name": "spread",
+    "spectral_weight": 0.025,
+    "ridge": 0.001,
+    "spread_weight": 1.0,
+    "horizons": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "weighting": "inverse_horizon"
+  },
+  "geometry": {
+    "blocks": 1,
+    "bound": 0.1,
+    "flat": false,
+    "balanced": false,
+    "initial": [
+      0.0
+    ],
+    "widths": [
+      32
+    ]
+  },
+  "train_rows": 53100,
+  "steps_per_epoch": 207,
+  "valid": [
+    53100,
+    52200,
+    50400,
+    46800
+  ],
+  "graph": true
+}

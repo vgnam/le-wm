@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid9 L3 Push · Mixed E và NanoJEPA</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;color:#172e46;margin:0;background:#f5f8fb}
+main{max-width:1420px;margin:auto;padding:28px 4%}header,.bar,aside,.caption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(24px,3vw,36px);margin:4px 0;letter-spacing:-.9px}small{color:#135da4;font-size:12px;font-weight:700;letter-spacing:1px}
+button,select{font:inherit;color:inherit;border:1px solid #cad5e1;background:white;padding:7px 13px;border-radius:7px;cursor:pointer}
+button[aria-pressed=true]{background:#164e80;color:white;border-color:#164e80}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 10px}p{color:#43596c;margin:6px 0}
+aside{border-top:1px solid #d7e1ed;padding:12px 0;justify-content:flex-start}
+#key{display:grid;grid-template-columns:repeat(9,10px);gap:1px}
+#key button{border:none;width:10px;height:10px;padding:0;border-radius:1px}
+#key button:hover,#key button.on{outline:2px solid #122539;z-index:2}
+#note{flex:1;min-width:210px}#info{color:#135da4;font-weight:600;min-height:24px}
+.plots{display:grid;gap:12px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+section{background:white;border:1px solid #dce4ed;padding:10px;border-radius:9px}
+canvas{display:block;width:100%;aspect-ratio:1.49;cursor:crosshair}
+.caption{font-size:14px;gap:4px}span{color:#52677c}footer{font-size:13px;color:#4d6279;margin-top:17px}
+@media(max-width:900px){.plots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.plots{grid-template-columns:1fr}main{padding:16px}button,select{font-size:13px}}
+</style>
+<main>
+<header><div><small>GRID9 &nbsp; / &nbsp; L3 PUSH &nbsp; · &nbsp; EPOCH 30</small><h1>Mixed E và NanoJEPA</h1></div>
+<label>Seed huấn luyện &nbsp; <select id="seed"><option>1</option><option>2</option><option>3</option></select></label></header>
+<div class="bar"><nav id="tabs"></nav><select id="method" aria-label="Phép chiếu"><option value="pca">PCA</option><option selected value="tsne">t-SNE</option><option value="umap">UMAP</option></select></div>
+<aside><div id="key"></div><div id="note"><p id="help"></p><div id="info" aria-live="polite"></div></div><button id="clear">Bỏ chọn</button></aside>
+<div id="plots" class="plots"></div>
+<footer>100 episode validation · Màu theo lưới 9 × 9, hàng tăng từ trên xuống, cột tăng từ trái sang phải. PCA dùng tọa độ gốc. t-SNE và UMAP dùng khoảng cách geodesic cho Mixed E và Euclidean cho NanoJEPA, trừ hàng Euclidean ở trang đối chứng. Mỗi phép chiếu có hệ trục riêng. Các chỉ số được tính trong latent gốc.</footer>
+</main>
+<script>
+const data=/*PAYLOAD*/;
+const el=id=>document.getElementById(id), seed=el('seed'),method=el('method'),plots=el('plots');
+const names=['Vị trí agent','Vị trí khối','8 block của E','Rollout','Đổi metric'];
+const methods={pca:'PCA',tsne:'t-SNE',umap:'UMAP'}, models={nano:'NanoJEPA D64',mixed:'Mixed E D32'};
+let tab=1, panels=[], picked=-1, cell=-1;
+const num=(x,d=1)=>x.toFixed(d).replace('.',',');
+const pair=v=>'('+v[0]+', '+v[1]+')';
+const loc=i=>{let a=data.labels[i],j=tab===0?0:2;return a[j]*9+a[j+1]};
+const label=a=>'Agent '+pair(a)+'   ·   Khối '+pair(a.slice(2));
+names.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>{tab=i;render()};el('tabs').append(b)});
+data.colors.forEach((color,j)=>{let b=document.createElement('button');b.style.background=color;b.title='Ô '+pair([Math.floor(j/9),j%9]);b.setAttribute('aria-label',b.title);
+ b.onclick=()=>{picked=-1;cell=cell===j?-1:j;draw()};el('key').append(b)});
+function add(name,badge,sets,bounds,h){
+ const card=document.createElement('section'),c=document.createElement('canvas');
+ card.innerHTML='<div class="caption"><b>'+name+'</b><span>'+badge+'</span></div>';
+ c.width=840;c.height=564;card.append(c);plots.append(card);
+ const xx=bounds.map(a=>a[0]),yy=bounds.map(a=>a[1]);
+ const X=Math.min(...xx),Y=Math.min(...yy),dx=Math.max(...xx)-X,dy=Math.max(...yy)-Y;
+ const scale=Math.min(798/dx,528/dy);
+ const xy=sets.map(set=>set.map(([x,y])=>[420+(x-X-dx/2)*scale,282-(y-Y-dy/2)*scale]));
+ panels.push({c,xy,h});
+ c.onclick=e=>{let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*840/r.width,y=(e.clientY-r.top)*564/r.height;
+ let best=28**2,id=-1;
+ for(let set of xy)set.forEach(([u,v],i)=>{let d=(x-u)**2+(y-v)**2;if(d<best){best=d;id=i}});
+ cell=-1;picked=id===picked?-1:id;draw()};
+}
+function draw(){
+ const roll=tab===3;
+ Array.from(el('key').children).forEach((b,i)=>b.classList.toggle('on',i===cell));
+ let info=roll?'● Ảnh thật (xanh)   × Dự đoán (cam)   ·   Đường xám nối từng cặp.':'Chọn một chấm để tìm cùng trạng thái trong mọi hình.';
+ if(cell>=0)info='Ô '+pair([Math.floor(cell/9),cell%9])+'   ·   '+data.labels.filter((_,i)=>loc(i)===cell).length+' / 1.000 trạng thái';
+ if(picked>=0)info=roll?'Đoạn '+(picked+1)+'   ·   '+label(data.states[picked][0])+'   →   '+label(data.states[picked][4])+' sau 8 bước':label(data.labels[picked]);
+ el('info').textContent=info;
+ for(let {c,xy} of panels){
+ let ctx=c.getContext('2d');ctx.clearRect(0,0,840,564);
+ let ids=xy[0].map((_,i)=>i);
+ const hot=i=>picked>=0?i===picked:cell>=0?loc(i)===cell:false;
+ if(picked>=0||cell>=0)ids.sort((a,b)=>Number(hot(a))-Number(hot(b)));
+ for(let i of ids){
+  const [x,y]=xy[0][i],sel=hot(i);ctx.globalAlpha=sel?1:picked>=0||cell>=0?.10:.83;
+  if(roll){let [u,v]=xy[1][i];ctx.strokeStyle=sel?'#152d46':'#a7bacc';ctx.lineWidth=sel?4:1.6;
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();
+   ctx.strokeStyle='#cc461d';ctx.lineWidth=sel?6:3;const t=sel?10:5;
+   ctx.beginPath();ctx.moveTo(u-t,v-t);ctx.lineTo(u+t,v+t);ctx.moveTo(u-t,v+t);ctx.lineTo(u+t,v-t);ctx.stroke()}
+  ctx.fillStyle=roll?'#125798':data.colors[loc(i)];ctx.beginPath();ctx.arc(x,y,sel?10:roll?4:5,0,Math.PI*2);ctx.fill();
+  if(sel){ctx.lineWidth=2.5;ctx.strokeStyle='#162941';ctx.stroke()}
+ }
+ }
+}
+function render(){
+ picked=cell=-1;panels=[];plots.replaceChildren();
+ const s=+seed.value-1,z=data.coords[s],m=method.value,st=k=>data.metrics[k].seeds[s];
+ Array.from(el('tabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',tab===i));
+ method.hidden=tab!==2&&tab!==3;el('key').style.display=tab===3?'none':'grid';
+ plots.style.setProperty('--cols',[0,1,4].includes(tab)?3:4);
+ const txt=['Màu theo ô của agent. Chọn một ô trên lưới để lọc cùng lúc cả sáu hình.',
+ 'Màu theo ô của khối. Chọn một ô trên lưới để lọc cùng lúc cả sáu hình.',
+ 'Mỗi block có 4 chiều. Màu theo ô của khối. Số ô là khoảng cách Manhattan trung bình giữa các khối trong 10 láng giềng gần nhất.',
+ 'Chọn một cặp để theo dõi cùng đoạn hành động ở cả bốn mốc. Tỷ lệ lỗi so với giữ nguyên latent đầu được tính trên 5.200 đoạn.',
+ 'Cùng một checkpoint E. Hai metric trùng '+num(100*st('mixed').overlap,2)+'% trong 10 láng giềng gần nhất. PCA giữ nguyên làm mốc.'];
+ el('help').textContent=txt[tab];
+ if(tab===3){
+ for(let [k,name] of Object.entries(models)){
+ const a=z[k+'_roll_'+m];[1,2,4,8].forEach((h,j)=>add(name+' · '+h+' bước',num(100*st(k).ratios.all[j])+'%',a.map(x=>x.map(y=>y[j])),a.flat(2),j))}
+ }else if(tab===2){
+ st('mixed').blocks.forEach((b,i)=>{let a=z['b'+i+'_'+m];add('B'+(i+1)+' · κ '+num(b.k,4),num(b.block.man_hops,2)+' ô',[a],a)})
+ }else{
+ const rows=tab===4?{mixed_euclid:'E · Euclidean',mixed:'E · Geodesic'}:models;
+ for(let [k,name] of Object.entries(rows))for(let [key,title] of Object.entries(methods)){
+ let a=z[k+'_'+key];add(name,title,[a],a)}
+ }
+ draw();
+}
+el('clear').onclick=()=>{picked=cell=-1;draw()};seed.onchange=method.onchange=render;render();
+</script></html>

@@ -1,0 +1,6 @@
+{
+  "path": "runs/l3_s2/model.pt",
+  "params": 4007488,
+  "sha256": "8d526647c7c3521abe897957d8bdc1e63d1c0a7de95faf81f3b0ac18c013b35a",
+  "val_probe_l1": 1.8888598170885715
+}

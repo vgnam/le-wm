@@ -1,0 +1,190 @@
+EVAL k1_l3_s1
+Traceback (most recent call last):
+  File "/home/gx10/projects/mixedwm/nano/gridK12.IZf4HLVB/source/toy/grid9_k12_eval.py", line 151, in main
+    data = load_level(LEVELS[level], torch.device('cuda'))
+  File "/home/gx10/projects/mixedwm/nano/nanoJEPA/small_wm/data.py", line 66, in load_level
+    frames=torch.from_numpy(pixels).permute(0, 3, 1, 2).contiguous().to(device),
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+The CUDA driver logged these messages, which may provide useful details:
+Returning 2 (CUDA_ERROR_OUT_OF_MEMORY) from cuDevicePrimaryCtxRetain
+
+
+EVAL k2_l3_s1
+SCORED k2_l3_s1 48 0
+EVAL nano32_l3_s1
+SCORED nano32_l3_s1 28 0
+EVAL nano64_l3_s1
+SCORED nano64_l3_s1 48 0
+EVAL nano64_l3_s2
+SCORED nano64_l3_s2 46 None
+EVAL nano64_l3_s3
+SCORED nano64_l3_s3 49 None
+EVAL nano64_l2_s1
+SCORED nano64_l2_s1 18 None
+EVAL nano64_l2_s2
+SCORED nano64_l2_s2 14 None
+EVAL nano64_l2_s3
+SCORED nano64_l2_s3 12 None
+EVAL nano64_l5_s1
+SCORED nano64_l5_s1 34 None
+EVAL nano64_l5_s2
+SCORED nano64_l5_s2 31 None
+EVAL nano64_l5_s3
+SCORED nano64_l5_s3 35 None
+EVAL nano64_l4_s1
+SCORED nano64_l4_s1 30 None
+EVAL nano64_l4_s2
+SCORED nano64_l4_s2 32 None
+EVAL nano64_l4_s3
+SCORED nano64_l4_s3 29 None
+EVAL nano64_l1_s1
+SCORED nano64_l1_s1 26 None
+EVAL nano64_l1_s2
+SCORED nano64_l1_s2 24 None
+EVAL nano64_l1_s3
+SCORED nano64_l1_s3 36 None
+EVAL nano64_l0_s1
+SCORED nano64_l0_s1 24 None
+EVAL nano64_l0_s2
+SCORED nano64_l0_s2 24 None
+EVAL nano64_l0_s3
+SCORED nano64_l0_s3 21 None
+Traceback (most recent call last):
+  File "/home/gx10/.local/share/uv/python/cpython-3.10-linux-aarch64-gnu/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/gx10/.local/share/uv/python/cpython-3.10-linux-aarch64-gnu/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/gx10/projects/mixedwm/nano/gridK12.IZf4HLVB/source/toy/grid9_k12_eval.py", line 167, in <module>
+    main(parser.parse_args().root)
+  File "/home/gx10/projects/mixedwm/nano/gridK12.IZf4HLVB/source/toy/grid9_k12_eval.py", line 161, in main
+    raise RuntimeError(f'Could not score {errors}')
+RuntimeError: Could not score ['k1_l3_s1']
+EVAL k1_l3_s1
+SCORED k1_l3_s1 46 0
+EVAL k1_l2_s1
+SCORED k1_l2_s1 15 None
+EVAL k2_l2_s1
+Traceback (most recent call last):
+  File "/home/gx10/projects/mixedwm/nano/gridK12.IZf4HLVB/source/toy/grid9_k12_eval.py", line 151, in main
+    data = load_level(LEVELS[level], torch.device('cuda'))
+  File "/home/gx10/projects/mixedwm/nano/nanoJEPA/small_wm/data.py", line 66, in load_level
+    frames=torch.from_numpy(pixels).permute(0, 3, 1, 2).contiguous().to(device),
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+The CUDA driver logged these messages, which may provide useful details:
+Returning 2 (CUDA_ERROR_OUT_OF_MEMORY) from cuDevicePrimaryCtxRetain
+
+
+Traceback (most recent call last):
+  File "/home/gx10/.local/share/uv/python/cpython-3.10-linux-aarch64-gnu/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/gx10/.local/share/uv/python/cpython-3.10-linux-aarch64-gnu/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/gx10/projects/mixedwm/nano/gridK12.IZf4HLVB/source/toy/grid9_k12_eval.py", line 167, in <module>
+    main(parser.parse_args().root)
+  File "/home/gx10/projects/mixedwm/nano/gridK12.IZf4HLVB/source/toy/grid9_k12_eval.py", line 161, in main
+    raise RuntimeError(f'Could not score {errors}')
+RuntimeError: Could not score ['k2_l2_s1']
+2026-12-27T22:48:11+07:00 Retry scoring missing checkpoints (1)
+EVAL k2_l2_s1
+SCORED k2_l2_s1 25 None
+EVAL nano32_l2_s1
+SCORED nano32_l2_s1 13 None
+EVAL k1_l5_s1
+SCORED k1_l5_s1 33 None
+EVAL k2_l5_s1
+SCORED k2_l5_s1 30 None
+EVAL nano32_l5_s1
+SCORED nano32_l5_s1 30 None
+EVAL k1_l4_s1
+SCORED k1_l4_s1 14 None
+EVAL k2_l4_s1
+SCORED k2_l4_s1 26 None
+EVAL nano32_l4_s1
+SCORED nano32_l4_s1 28 None
+EVAL k1_l1_s1
+SCORED k1_l1_s1 36 None
+EVAL k2_l1_s1
+SCORED k2_l1_s1 41 None
+EVAL nano32_l1_s1
+SCORED nano32_l1_s1 36 None
+EVAL k1_l0_s1
+SCORED k1_l0_s1 32 None
+EVAL k2_l0_s1
+SCORED k2_l0_s1 31 None
+EVAL nano32_l0_s1
+SCORED nano32_l0_s1 24 None
+EVAL k1_l2_s2
+SCORED k1_l2_s2 22 None
+EVAL k2_l2_s2
+SCORED k2_l2_s2 22 None
+EVAL nano32_l2_s2
+SCORED nano32_l2_s2 15 None
+EVAL k1_l3_s2
+SCORED k1_l3_s2 46 None
+EVAL k2_l3_s2
+SCORED k2_l3_s2 49 None
+EVAL nano32_l3_s2
+SCORED nano32_l3_s2 27 None
+EVAL k1_l5_s2
+SCORED k1_l5_s2 40 None
+EVAL k2_l5_s2
+SCORED k2_l5_s2 34 None
+EVAL nano32_l5_s2
+SCORED nano32_l5_s2 38 None
+EVAL k1_l4_s2
+SCORED k1_l4_s2 18 None
+EVAL k2_l4_s2
+SCORED k2_l4_s2 16 None
+EVAL nano32_l4_s2
+SCORED nano32_l4_s2 25 None
+EVAL k1_l1_s2
+SCORED k1_l1_s2 38 None
+EVAL k2_l1_s2
+SCORED k2_l1_s2 30 None
+EVAL nano32_l1_s2
+SCORED nano32_l1_s2 30 None
+EVAL k1_l0_s2
+SCORED k1_l0_s2 37 None
+EVAL k2_l0_s2
+SCORED k2_l0_s2 29 None
+EVAL nano32_l0_s2
+SCORED nano32_l0_s2 35 None
+EVAL k1_l2_s3
+SCORED k1_l2_s3 16 None
+EVAL k2_l2_s3
+SCORED k2_l2_s3 21 None
+EVAL nano32_l2_s3
+SCORED nano32_l2_s3 11 None
+EVAL k1_l3_s3
+SCORED k1_l3_s3 47 None
+EVAL k2_l3_s3
+SCORED k2_l3_s3 45 None
+EVAL nano32_l3_s3
+SCORED nano32_l3_s3 29 None
+EVAL k1_l5_s3
+SCORED k1_l5_s3 36 None
+EVAL k2_l5_s3
+SCORED k2_l5_s3 39 None
+EVAL nano32_l5_s3
+SCORED nano32_l5_s3 34 None
+EVAL k1_l4_s3
+SCORED k1_l4_s3 18 None
+EVAL k2_l4_s3
+SCORED k2_l4_s3 22 None
+EVAL nano32_l4_s3
+SCORED nano32_l4_s3 37 None
+EVAL k1_l1_s3
+SCORED k1_l1_s3 25 None
+EVAL k2_l1_s3
+SCORED k2_l1_s3 27 None
+EVAL nano32_l1_s3
+SCORED nano32_l1_s3 31 None
+EVAL k1_l0_s3
+SCORED k1_l0_s3 37 None
+EVAL k2_l0_s3
+SCORED k2_l0_s3 25 None
+EVAL nano32_l0_s3
+SCORED nano32_l0_s3 24 None
+2026-12-28T03:14:36+07:00 FINISHED 72

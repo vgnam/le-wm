@@ -1,0 +1,2312 @@
+{
+  "seed": 1,
+  "task_seed": 0,
+  "tasks": 50,
+  "episodes": 100,
+  "windows": 5200,
+  "eligible": 49,
+  "horizons": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "bootstrap": 10000,
+  "models": {
+    "mixed": {
+      "solved": 24,
+      "success": 0.48,
+      "final_l1": 1.1799999475479126,
+      "metadata": {
+        "path": "grid9E32.YsqaIwTS/runs/l3_s1/epoch30.pt",
+        "params": 1302792,
+        "sha256": "dffb8fd104dfb69d18248f4650969da6e75d799713fad4b93ce45b7af48f0b0d",
+        "val_probe_l1": 0.6372297987941442
+      },
+      "categorical": {
+        "main": {
+          "solved": 22,
+          "episode_successes": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false
+          ],
+          "final_l1": 1.2799999713897705
+        }
+      },
+      "all": {
+        "relative_rmse": [
+          0.31079504934107605,
+          0.3341112926779069,
+          0.3868096713991475,
+          0.5010640365175977
+        ],
+        "predicted_probe": [
+          0.6490828437528583,
+          0.6829357652889011,
+          0.7603965169447987,
+          0.9622358721971883
+        ],
+        "closer_to_end": [
+          0.7490384615384615,
+          0.7425,
+          0.8223076923076923,
+          0.8309615384615384
+        ]
+      },
+      "push": {
+        "relative_rmse": [
+          0.3995917485240443,
+          0.39813425794537566,
+          0.4416594860865588,
+          0.5291086946101876
+        ],
+        "predicted_probe": [
+          0.7335461980486199,
+          0.8546585327068367,
+          0.999397454592498,
+          1.270981435882423
+        ],
+        "closer_to_end": [
+          0.9217391304347826,
+          0.8674496644295302,
+          0.8185328185328186,
+          0.7781030444964872
+        ]
+      },
+      "no_push": {
+        "relative_rmse": [
+          0.289502284108347,
+          0.3066804026889542,
+          0.34673332690844205,
+          0.46435788349566076
+        ],
+        "predicted_probe": [
+          0.6430808134269995,
+          0.6607057980036932,
+          0.70093326732832,
+          0.8112228645298404
+        ],
+        "closer_to_end": [
+          0.7367662203913491,
+          0.7263249348392702,
+          0.8232468780019212,
+          0.856815578465063
+        ]
+      },
+      "planner": {
+        "spearman": 0.014523555515516562,
+        "recall20": 0.061164768641514565,
+        "regret": 1.54,
+        "best_rate": 0.1,
+        "goal_rate": 0.1,
+        "mean_elite_l1": 1.88,
+        "eligible_top1": 0.10204081632653061
+      },
+      "discrete": {
+        "spearman": 0.14604664485994706,
+        "recall20": 0.111622050882219,
+        "regret": 1.42,
+        "best_rate": 0.22,
+        "goal_rate": 0.22,
+        "mean_elite_l1": 1.599,
+        "eligible_top1": 0.22448979591836735
+      },
+      "real": {
+        "spearman": 0.5997802477852007,
+        "recall20": 0.47467955577610466,
+        "regret": 0.04,
+        "best_rate": 0.96,
+        "goal_rate": 0.94,
+        "mean_elite_l1": 0.3620000000000001,
+        "eligible_top1": 0.9591836734693877
+      }
+    },
+    "nano": {
+      "solved": 47,
+      "success": 0.94,
+      "final_l1": 0.05999999865889549,
+      "metadata": {
+        "path": "runs/l3_s1/model.pt",
+        "params": 4007488,
+        "sha256": "52cdef2d01742df3d888a9a2ea8f784f42cc9233bd61c2eb0bc516b3d1159d22",
+        "val_probe_l1": 1.7258194209510178
+      },
+      "categorical": {
+        "main": {
+          "solved": 48,
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true
+          ],
+          "final_l1": 0.07999999821186066
+        }
+      },
+      "all": {
+        "relative_rmse": [
+          0.2154671152151742,
+          0.22126504332354402,
+          0.24157189147400493,
+          0.3146254388436693
+        ],
+        "predicted_probe": [
+          1.702913337251575,
+          1.698336169196552,
+          1.7082266703535645,
+          1.7830467986997585
+        ],
+        "closer_to_end": [
+          0.765,
+          0.7665384615384615,
+          0.8732692307692308,
+          0.9238461538461539
+        ]
+      },
+      "push": {
+        "relative_rmse": [
+          0.13388718980797862,
+          0.15947176021736306,
+          0.20372697919570423,
+          0.293265955520397
+        ],
+        "predicted_probe": [
+          1.1550100300569928,
+          1.2200802409194436,
+          1.3476350642381039,
+          1.6089996526105195
+        ],
+        "closer_to_end": [
+          1.0,
+          0.9966442953020134,
+          0.9845559845559846,
+          0.9783372365339579
+        ]
+      },
+      "no_push": {
+        "relative_rmse": [
+          0.2414368392225393,
+          0.25711403951455836,
+          0.2797738865790175,
+          0.35476787568998036
+        ],
+        "predicted_probe": [
+          1.7418477638184435,
+          1.7602476664279063,
+          1.7979415848433855,
+          1.8681763879095021
+        ],
+        "closer_to_end": [
+          0.7483007209062822,
+          0.736750651607298,
+          0.845581171950048,
+          0.8971935853379153
+        ]
+      },
+      "planner": {
+        "spearman": 0.23122456389031742,
+        "recall20": 0.11789806944547364,
+        "regret": 1.36,
+        "best_rate": 0.3,
+        "goal_rate": 0.28,
+        "mean_elite_l1": 1.449,
+        "eligible_top1": 0.2857142857142857
+      },
+      "discrete": {
+        "spearman": 0.49980107374379323,
+        "recall20": 0.418396656758268,
+        "regret": 0.12,
+        "best_rate": 0.92,
+        "goal_rate": 0.9,
+        "mean_elite_l1": 0.547,
+        "eligible_top1": 0.9183673469387755
+      },
+      "real": {
+        "spearman": 0.611789753231914,
+        "recall20": 0.49297585397292276,
+        "regret": 0.02,
+        "best_rate": 0.98,
+        "goal_rate": 0.96,
+        "mean_elite_l1": 0.35200000000000004,
+        "eligible_top1": 0.9795918367346939
+      }
+    },
+    "nano32": {
+      "solved": 27,
+      "success": 0.54,
+      "final_l1": 0.8999999761581421,
+      "metadata": {
+        "sha256": "c6eb24ed978133e2e5bee81aff4d53987cbc75ed89eeb03c33cd1e0bd6af4215",
+        "params": 1302784,
+        "val_probe_l1": 1.672015959988728
+      },
+      "categorical": {
+        "main": {
+          "solved": 28,
+          "episode_successes": [
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false
+          ],
+          "final_l1": 0.8600000143051147
+        }
+      },
+      "all": {
+        "relative_rmse": [
+          0.46826382244395237,
+          0.4889006552990588,
+          0.5366723985084464,
+          0.6475415193073955
+        ],
+        "predicted_probe": [
+          1.5936281810231605,
+          1.5742723208617642,
+          1.6179231130530045,
+          1.8534732010306016
+        ],
+        "closer_to_end": [
+          0.7311538461538462,
+          0.7163461538461539,
+          0.7976923076923077,
+          0.7921153846153847
+        ]
+      },
+      "push": {
+        "relative_rmse": [
+          0.4297454306694399,
+          0.45576946841470856,
+          0.5140100745370216,
+          0.6101952424664064
+        ],
+        "predicted_probe": [
+          1.1385021955521402,
+          1.158226784754953,
+          1.3601687491869368,
+          1.8300758692492023
+        ],
+        "closer_to_end": [
+          0.8782608695652174,
+          0.7969798657718121,
+          0.775096525096525,
+          0.727751756440281
+        ]
+      },
+      "no_push": {
+        "relative_rmse": [
+          0.4865599555057346,
+          0.516558762162929,
+          0.5685183513230186,
+          0.7371288210603194
+        ],
+        "predicted_probe": [
+          1.6259697804026692,
+          1.6281305179772412,
+          1.6820522007007601,
+          1.864917256781649
+        ],
+        "closer_to_end": [
+          0.7207003089598352,
+          0.705907906168549,
+          0.803314121037464,
+          0.8235967926689576
+        ]
+      },
+      "planner": {
+        "spearman": 0.1084959721235874,
+        "recall20": 0.07904358285086789,
+        "regret": 1.66,
+        "best_rate": 0.16,
+        "goal_rate": 0.16,
+        "mean_elite_l1": 1.697,
+        "eligible_top1": 0.16326530612244897
+      },
+      "discrete": {
+        "spearman": 0.24741280988560851,
+        "recall20": 0.1462989293378324,
+        "regret": 1.22,
+        "best_rate": 0.36,
+        "goal_rate": 0.36,
+        "mean_elite_l1": 1.335,
+        "eligible_top1": 0.3673469387755102
+      },
+      "real": {
+        "spearman": 0.6797758644580791,
+        "recall20": 0.517594353816246,
+        "regret": 0.0,
+        "best_rate": 1.0,
+        "goal_rate": 0.98,
+        "mean_elite_l1": 0.301,
+        "eligible_top1": 1.0
+      },
+      "equal_planner": {
+        "spearman": 0.1084959721235874,
+        "recall20": 0.07904358285086789,
+        "regret": 1.66,
+        "best_rate": 0.16,
+        "goal_rate": 0.16,
+        "mean_elite_l1": 1.697,
+        "eligible_top1": 0.16326530612244897
+      },
+      "equal_discrete": {
+        "spearman": 0.24741280988560851,
+        "recall20": 0.1462989293378324,
+        "regret": 1.22,
+        "best_rate": 0.36,
+        "goal_rate": 0.36,
+        "mean_elite_l1": 1.335,
+        "eligible_top1": 0.3673469387755102
+      },
+      "equal_real": {
+        "spearman": 0.6797758644580791,
+        "recall20": 0.517594353816246,
+        "regret": 0.0,
+        "best_rate": 1.0,
+        "goal_rate": 0.98,
+        "mean_elite_l1": 0.301,
+        "eligible_top1": 1.0
+      }
+    },
+    "k1": {
+      "solved": 42,
+      "success": 0.84,
+      "final_l1": 0.30000001192092896,
+      "metadata": {
+        "sha256": "1fa9b3bd5c27e78c64ac7271844eb969b729de3cd1f33c0d1d73f06dd212cfb3",
+        "metric_sha256": "0609d90b75317756e4890cd2f288aa89492621730c4700b07f0ccee5a87d33fc",
+        "params": 1302610,
+        "metric_params": 0,
+        "val_probe_l1": 0.3451554724710434,
+        "solved": 42,
+        "equal": 42,
+        "h8": 0.1879890263080597,
+        "seconds_train": 333.09501830185764,
+        "rank": 28.04171385186577
+      },
+      "categorical": {
+        "main": {
+          "solved": 46,
+          "episode_successes": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false
+          ],
+          "final_l1": 0.10000000149011612
+        }
+      },
+      "normalized_solved": 42,
+      "equal_solved": 42,
+      "equal_final_l1": 0.30000001192092896,
+      "effective_k": 1.0,
+      "mean_weights": [
+        1.0
+      ],
+      "weight_std": [
+        0.0
+      ],
+      "curvature": [
+        -3.2882493949948355e-10
+      ],
+      "all": {
+        "relative_rmse": [
+          0.1735468755986171,
+          0.17147741539556774,
+          0.17544688297575495,
+          0.1879890279346178
+        ],
+        "predicted_probe": [
+          0.34040004739183854,
+          0.3514788662565195,
+          0.3771647628430767,
+          0.4389315351654867
+        ],
+        "closer_to_end": [
+          0.7305769230769231,
+          0.7448076923076923,
+          0.8434615384615385,
+          0.8863461538461539
+        ]
+      },
+      "push": {
+        "relative_rmse": [
+          0.10797754875932536,
+          0.11422898610957484,
+          0.13424621331234918,
+          0.1558913248207819
+        ],
+        "predicted_probe": [
+          0.3679316318726182,
+          0.3893605125100484,
+          0.4331672446521236,
+          0.5269119265072026
+        ],
+        "closer_to_end": [
+          1.0,
+          0.9916107382550335,
+          0.9613899613899614,
+          0.9607728337236534
+        ]
+      },
+      "no_push": {
+        "relative_rmse": [
+          0.1965212840114529,
+          0.20513457532642276,
+          0.21537115482929173,
+          0.2412762326514365
+        ],
+        "predicted_probe": [
+          0.3384436320167882,
+          0.34657498676757437,
+          0.36323138840643626,
+          0.3958987435241217
+        ],
+        "closer_to_end": [
+          0.7114315139031926,
+          0.712858384013901,
+          0.8141210374639769,
+          0.849942726231386
+        ]
+      },
+      "planner": {
+        "spearman": 0.12341827751526521,
+        "recall20": 0.0823981555999781,
+        "regret": 1.64,
+        "best_rate": 0.2,
+        "goal_rate": 0.2,
+        "mean_elite_l1": 1.67,
+        "eligible_top1": 0.20408163265306123
+      },
+      "discrete": {
+        "spearman": 0.6119282598582496,
+        "recall20": 0.479439244538063,
+        "regret": 0.12,
+        "best_rate": 0.92,
+        "goal_rate": 0.9,
+        "mean_elite_l1": 0.37800000000000006,
+        "eligible_top1": 0.9183673469387755
+      },
+      "real": {
+        "spearman": 0.6413035088868962,
+        "recall20": 0.49912352427061374,
+        "regret": 0.04,
+        "best_rate": 0.96,
+        "goal_rate": 0.94,
+        "mean_elite_l1": 0.32900000000000007,
+        "eligible_top1": 0.9591836734693877
+      },
+      "equal_planner": {
+        "spearman": 0.12341827751526521,
+        "recall20": 0.0823981555999781,
+        "regret": 1.64,
+        "best_rate": 0.2,
+        "goal_rate": 0.2,
+        "mean_elite_l1": 1.67,
+        "eligible_top1": 0.20408163265306123
+      },
+      "equal_discrete": {
+        "spearman": 0.6119282598582496,
+        "recall20": 0.479439244538063,
+        "regret": 0.12,
+        "best_rate": 0.92,
+        "goal_rate": 0.9,
+        "mean_elite_l1": 0.37800000000000006,
+        "eligible_top1": 0.9183673469387755
+      },
+      "equal_real": {
+        "spearman": 0.6413035088868962,
+        "recall20": 0.49912352427061374,
+        "regret": 0.04,
+        "best_rate": 0.96,
+        "goal_rate": 0.94,
+        "mean_elite_l1": 0.32900000000000007,
+        "eligible_top1": 0.9591836734693877
+      },
+      "paired": {
+        "mixed": {
+          "success_delta": 0.36,
+          "success_ci95": [
+            0.19999999999999998,
+            0.52
+          ],
+          "gains": 21,
+          "losses": 3,
+          "h8_ci95": [
+            -0.34198644627500263,
+            -0.28522022632870647
+          ]
+        },
+        "nano": {
+          "success_delta": -0.1,
+          "success_ci95": [
+            -0.2,
+            -3.469446951953614e-18
+          ],
+          "gains": 1,
+          "losses": 6,
+          "h8_ci95": [
+            -0.1432778543593246,
+            -0.11020504506153408
+          ]
+        },
+        "nano32": {
+          "success_delta": 0.3,
+          "success_ci95": [
+            0.14,
+            0.46
+          ],
+          "gains": 18,
+          "losses": 3,
+          "h8_ci95": [
+            -0.4829467834828255,
+            -0.4363948969162648
+          ]
+        },
+        "k1_equal": {
+          "success_delta": 0.0,
+          "success_ci95": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        },
+        "k1_normalized": {
+          "success_delta": 0.0,
+          "success_ci95": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "paired_discrete": {
+        "mixed": {
+          "success_delta": 0.48,
+          "gains": 24,
+          "losses": 0,
+          "success_ci95": [
+            0.33999999999999997,
+            0.62
+          ]
+        },
+        "nano": {
+          "success_delta": -0.04,
+          "gains": 1,
+          "losses": 3,
+          "success_ci95": [
+            -0.12,
+            0.039999999999999994
+          ]
+        },
+        "nano32": {
+          "success_delta": 0.36,
+          "gains": 19,
+          "losses": 1,
+          "success_ci95": [
+            0.22,
+            0.5
+          ]
+        }
+      }
+    },
+    "k2": {
+      "solved": 44,
+      "success": 0.88,
+      "final_l1": 0.25999999046325684,
+      "metadata": {
+        "sha256": "20ea1c38f02c2c127457ed7f02d2147bb2bab558263d2d4bb20833808901a55c",
+        "metric_sha256": "cb7fca14fa10d483e277c8fba5145461816b37ee8bc44b14db47baf7cdabd55a",
+        "params": 1302611,
+        "metric_params": 2752,
+        "val_probe_l1": 0.3792059419285686,
+        "solved": 44,
+        "equal": 42,
+        "h8": 0.21229177713394165,
+        "seconds_train": 346.11022162018344,
+        "rank": 27.908156982798833
+      },
+      "categorical": {
+        "main": {
+          "solved": 43,
+          "episode_successes": [
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false
+          ],
+          "final_l1": 0.30000001192092896
+        },
+        "equal": {
+          "solved": 48,
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "final_l1": 0.05999999865889549
+        }
+      },
+      "normalized_solved": 44,
+      "equal_solved": 42,
+      "equal_final_l1": 0.23999999463558197,
+      "effective_k": 1.0431874990463257,
+      "mean_weights": [
+        0.08950827270746231,
+        0.9104917049407959
+      ],
+      "weight_std": [
+        0.2611062824726105,
+        0.26110631227493286
+      ],
+      "curvature": [
+        -0.019718926399946213,
+        0.01849113591015339
+      ],
+      "all": {
+        "relative_rmse": [
+          0.19467659874101628,
+          0.19437836539188508,
+          0.19824182010449948,
+          0.21229178513462243
+        ],
+        "predicted_probe": [
+          0.37709084825020034,
+          0.3932862730278278,
+          0.4307060760254403,
+          0.5177045800926504
+        ],
+        "closer_to_end": [
+          0.7225,
+          0.7313461538461539,
+          0.8282692307692308,
+          0.865576923076923
+        ]
+      },
+      "push": {
+        "relative_rmse": [
+          0.154294158466065,
+          0.1490090911201919,
+          0.1578870625655672,
+          0.17212359318923487
+        ],
+        "predicted_probe": [
+          0.382746927992988,
+          0.42354887583169276,
+          0.491499295954555,
+          0.6080606851827138
+        ],
+        "closer_to_end": [
+          0.9884057971014493,
+          0.9731543624161074,
+          0.946911196911197,
+          0.9426229508196722
+        ]
+      },
+      "no_push": {
+        "relative_rmse": [
+          0.20620177953999919,
+          0.21924765604006935,
+          0.2361416164646229,
+          0.27915119719919945
+        ],
+        "predicted_probe": [
+          0.37668892291317463,
+          0.3893686989029141,
+          0.41558076962616974,
+          0.473509784132217
+        ],
+        "closer_to_end": [
+          0.7036045314109166,
+          0.7000434404865334,
+          0.7987512007684918,
+          0.8278923253150057
+        ]
+      },
+      "planner": {
+        "spearman": 0.14799720095863614,
+        "recall20": 0.1140921118055172,
+        "regret": 1.4,
+        "best_rate": 0.26,
+        "goal_rate": 0.26,
+        "mean_elite_l1": 1.5079999999999998,
+        "eligible_top1": 0.2653061224489796
+      },
+      "discrete": {
+        "spearman": 0.5365851917127921,
+        "recall20": 0.441219273625493,
+        "regret": 0.2,
+        "best_rate": 0.84,
+        "goal_rate": 0.84,
+        "mean_elite_l1": 0.45599999999999996,
+        "eligible_top1": 0.8571428571428571
+      },
+      "real": {
+        "spearman": 0.5736049815213091,
+        "recall20": 0.48084365459008643,
+        "regret": 0.02,
+        "best_rate": 0.98,
+        "goal_rate": 0.96,
+        "mean_elite_l1": 0.35700000000000004,
+        "eligible_top1": 0.9795918367346939
+      },
+      "equal_planner": {
+        "spearman": 0.14852062021261112,
+        "recall20": 0.10930153438691205,
+        "regret": 1.5,
+        "best_rate": 0.24,
+        "goal_rate": 0.22,
+        "mean_elite_l1": 1.5170000000000001,
+        "eligible_top1": 0.22448979591836735
+      },
+      "equal_discrete": {
+        "spearman": 0.5469990103773926,
+        "recall20": 0.4415344662431478,
+        "regret": 0.22,
+        "best_rate": 0.84,
+        "goal_rate": 0.84,
+        "mean_elite_l1": 0.45899999999999996,
+        "eligible_top1": 0.8571428571428571
+      },
+      "equal_real": {
+        "spearman": 0.5883168797979488,
+        "recall20": 0.49433328594508735,
+        "regret": 0.02,
+        "best_rate": 0.98,
+        "goal_rate": 0.96,
+        "mean_elite_l1": 0.33899999999999997,
+        "eligible_top1": 0.9795918367346939
+      },
+      "paired": {
+        "mixed": {
+          "success_delta": 0.4,
+          "success_ci95": [
+            0.24000000000000002,
+            0.56
+          ],
+          "gains": 22,
+          "losses": 2,
+          "h8_ci95": [
+            -0.3176011810016734,
+            -0.2603156911587603
+          ]
+        },
+        "nano": {
+          "success_delta": -0.06,
+          "success_ci95": [
+            -0.16,
+            0.02
+          ],
+          "gains": 1,
+          "losses": 4,
+          "h8_ci95": [
+            -0.11900266542974022,
+            -0.08527079994808058
+          ]
+        },
+        "nano32": {
+          "success_delta": 0.34,
+          "success_ci95": [
+            0.18000000000000002,
+            0.49999999999999994
+          ],
+          "gains": 19,
+          "losses": 2,
+          "h8_ci95": [
+            -0.4579247976089502,
+            -0.4129570088678285
+          ]
+        },
+        "k2_equal": {
+          "success_delta": 0.04,
+          "success_ci95": [
+            -0.06,
+            0.14
+          ],
+          "gains": 4,
+          "losses": 2
+        },
+        "k2_normalized": {
+          "success_delta": 0.0,
+          "success_ci95": [
+            -0.08,
+            0.08
+          ],
+          "gains": 2,
+          "losses": 2
+        }
+      },
+      "paired_discrete": {
+        "mixed": {
+          "success_delta": 0.42,
+          "gains": 21,
+          "losses": 0,
+          "success_ci95": [
+            0.28,
+            0.56
+          ]
+        },
+        "nano": {
+          "success_delta": -0.1,
+          "gains": 1,
+          "losses": 6,
+          "success_ci95": [
+            -0.2,
+            0.0
+          ]
+        },
+        "nano32": {
+          "success_delta": 0.3,
+          "gains": 18,
+          "losses": 3,
+          "success_ci95": [
+            0.14,
+            0.45999999999999996
+          ]
+        },
+        "equal": {
+          "success_delta": -0.1,
+          "gains": 1,
+          "losses": 6,
+          "success_ci95": [
+            -0.2,
+            0.0
+          ]
+        }
+      }
+    },
+    "k4": {
+      "solved": 35,
+      "success": 0.7,
+      "final_l1": 0.6399999856948853,
+      "metadata": {
+        "sha256": "c5357ff50eb89ccca0d12051bfbfa1c739dec1efa08eec1fe6ae8fbf8aa19e83",
+        "metric_sha256": "19825acaa9f75f099df00841d1f024725239904681ecb2f262944f9df9c4a1b3",
+        "params": 1302613,
+        "metric_params": 2752,
+        "val_probe_l1": 0.5788544382521141,
+        "solved": 35,
+        "equal": 33,
+        "h8": 0.268167108297348,
+        "seconds_train": 321.24090074934065,
+        "rank": 27.17196624068293
+      },
+      "categorical": {
+        "main": {
+          "solved": 39,
+          "episode_successes": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false
+          ],
+          "final_l1": 0.3799999952316284
+        },
+        "equal": {
+          "solved": 42,
+          "episode_successes": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false
+          ],
+          "final_l1": 0.2800000011920929
+        }
+      },
+      "normalized_solved": 31,
+      "equal_solved": 33,
+      "equal_final_l1": 0.6399999856948853,
+      "effective_k": 1.368820309638977,
+      "mean_weights": [
+        0.14370930194854736,
+        0.38747015595436096,
+        0.2964348793029785,
+        0.17238567769527435
+      ],
+      "weight_std": [
+        0.2949884533882141,
+        0.4239967465400696,
+        0.36829885840415955,
+        0.31053411960601807
+      ],
+      "curvature": [
+        -0.01831633783876896,
+        -0.005627503152936697,
+        0.004341135732829571,
+        0.018322814255952835
+      ],
+      "all": {
+        "relative_rmse": [
+          0.21639742171261633,
+          0.2195791071172556,
+          0.23243345174930416,
+          0.2681671139430387
+        ],
+        "predicted_probe": [
+          0.5832388874437099,
+          0.601543779170389,
+          0.6411816509354261,
+          0.7470923274382618
+        ],
+        "closer_to_end": [
+          0.715,
+          0.7282692307692308,
+          0.818076923076923,
+          0.8509615384615384
+        ]
+      },
+      "push": {
+        "relative_rmse": [
+          0.18550055107896143,
+          0.18524438506834778,
+          0.20816123827620323,
+          0.2530053848466203
+        ],
+        "predicted_probe": [
+          0.5298696265679635,
+          0.6026320015517168,
+          0.6863668189555859,
+          0.8483548848877541
+        ],
+        "closer_to_end": [
+          0.9855072463768116,
+          0.9664429530201343,
+          0.9266409266409267,
+          0.9098360655737705
+        ]
+      },
+      "no_push": {
+        "relative_rmse": [
+          0.2227823021005149,
+          0.2335134362260629,
+          0.2500217692771723,
+          0.2897059310574508
+        ],
+        "predicted_probe": [
+          0.5870313477943028,
+          0.6014029058994782,
+          0.6299396158564424,
+          0.6975629894875961
+        ],
+        "closer_to_end": [
+          0.6957775489186406,
+          0.6974370112945265,
+          0.7910662824207493,
+          0.8221649484536082
+        ]
+      },
+      "planner": {
+        "spearman": 0.12819768635528364,
+        "recall20": 0.0792340778780857,
+        "regret": 1.44,
+        "best_rate": 0.28,
+        "goal_rate": 0.28,
+        "mean_elite_l1": 1.6150000000000002,
+        "eligible_top1": 0.2857142857142857
+      },
+      "discrete": {
+        "spearman": 0.4292875117744772,
+        "recall20": 0.31776651882220136,
+        "regret": 0.56,
+        "best_rate": 0.74,
+        "goal_rate": 0.72,
+        "mean_elite_l1": 0.862,
+        "eligible_top1": 0.7346938775510204
+      },
+      "real": {
+        "spearman": 0.530025484855814,
+        "recall20": 0.4378881331098606,
+        "regret": 0.08,
+        "best_rate": 0.92,
+        "goal_rate": 0.9,
+        "mean_elite_l1": 0.461,
+        "eligible_top1": 0.9183673469387755
+      },
+      "equal_planner": {
+        "spearman": 0.1358280035769227,
+        "recall20": 0.08709162772306975,
+        "regret": 1.32,
+        "best_rate": 0.26,
+        "goal_rate": 0.26,
+        "mean_elite_l1": 1.58,
+        "eligible_top1": 0.2653061224489796
+      },
+      "equal_discrete": {
+        "spearman": 0.4450504365763407,
+        "recall20": 0.34084467036138105,
+        "regret": 0.44,
+        "best_rate": 0.8,
+        "goal_rate": 0.78,
+        "mean_elite_l1": 0.765,
+        "eligible_top1": 0.7959183673469388
+      },
+      "equal_real": {
+        "spearman": 0.5555145479206545,
+        "recall20": 0.44717947988403495,
+        "regret": 0.06,
+        "best_rate": 0.94,
+        "goal_rate": 0.92,
+        "mean_elite_l1": 0.43700000000000006,
+        "eligible_top1": 0.9387755102040817
+      },
+      "paired": {
+        "mixed": {
+          "success_delta": 0.22,
+          "success_ci95": [
+            0.04,
+            0.4
+          ],
+          "gains": 17,
+          "losses": 6,
+          "h8_ci95": [
+            -0.2588545433337761,
+            -0.208004665256114
+          ]
+        },
+        "nano": {
+          "success_delta": -0.24,
+          "success_ci95": [
+            -0.37999999999999995,
+            -0.12
+          ],
+          "gains": 1,
+          "losses": 13,
+          "h8_ci95": [
+            -0.06596834598711479,
+            -0.027204516004923927
+          ]
+        },
+        "nano32": {
+          "success_delta": 0.16,
+          "success_ci95": [
+            0.0,
+            0.32
+          ],
+          "gains": 13,
+          "losses": 5,
+          "h8_ci95": [
+            -0.4025227435567717,
+            -0.3569142975312563
+          ]
+        },
+        "k4_equal": {
+          "success_delta": 0.04,
+          "success_ci95": [
+            -0.1,
+            0.18000000000000002
+          ],
+          "gains": 8,
+          "losses": 6
+        },
+        "k4_normalized": {
+          "success_delta": 0.08,
+          "success_ci95": [
+            -0.05999999999999999,
+            0.22
+          ],
+          "gains": 8,
+          "losses": 4
+        }
+      },
+      "paired_discrete": {
+        "mixed": {
+          "success_delta": 0.34,
+          "gains": 18,
+          "losses": 1,
+          "success_ci95": [
+            0.2,
+            0.48000000000000004
+          ]
+        },
+        "nano": {
+          "success_delta": -0.18,
+          "gains": 1,
+          "losses": 10,
+          "success_ci95": [
+            -0.30000000000000004,
+            -0.06
+          ]
+        },
+        "nano32": {
+          "success_delta": 0.22,
+          "gains": 13,
+          "losses": 2,
+          "success_ci95": [
+            0.08,
+            0.36
+          ]
+        },
+        "equal": {
+          "success_delta": -0.06,
+          "gains": 0,
+          "losses": 3,
+          "success_ci95": [
+            -0.13999999999999999,
+            0.0
+          ]
+        }
+      }
+    },
+    "k8": {
+      "solved": 34,
+      "success": 0.68,
+      "final_l1": 0.6000000238418579,
+      "metadata": {
+        "sha256": "4947cffa990559cb97e6d9b8c72f452f8551558fb31673831760303f0cc2ff46",
+        "metric_sha256": "b14ea842350189926591c0101853ee391dc576ecf0aeeca42e95979eff24a78b",
+        "params": 1302617,
+        "metric_params": 2752,
+        "val_probe_l1": 0.688503407747858,
+        "solved": 34,
+        "equal": 35,
+        "h8": 0.30083346366882324,
+        "seconds_train": 434.77316613914445,
+        "rank": 26.895502590802405
+      },
+      "categorical": {
+        "main": {
+          "solved": 39,
+          "episode_successes": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "final_l1": 0.3199999928474426
+        },
+        "equal": {
+          "solved": 41,
+          "episode_successes": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "final_l1": 0.18000000715255737
+        }
+      },
+      "normalized_solved": 40,
+      "equal_solved": 35,
+      "equal_final_l1": 0.46000000834465027,
+      "effective_k": 2.6985015869140625,
+      "mean_weights": [
+        0.1501876413822174,
+        0.11750882118940353,
+        0.09341686218976974,
+        0.27898213267326355,
+        0.10589229315519333,
+        0.15896838903427124,
+        0.03442425653338432,
+        0.06061955913901329
+      ],
+      "weight_std": [
+        0.2212706208229065,
+        0.19665414094924927,
+        0.15919923782348633,
+        0.2773417830467224,
+        0.1721133142709732,
+        0.18177200853824615,
+        0.09829191863536835,
+        0.09798233211040497
+      ],
+      "curvature": [
+        -0.019742032513022423,
+        -0.015929896384477615,
+        -0.007337312679737806,
+        -0.0005960167036391795,
+        0.0010566071141511202,
+        0.01049917284399271,
+        0.00911553855985403,
+        0.019101783633232117
+      ],
+      "all": {
+        "relative_rmse": [
+          0.24212473947048752,
+          0.24624121717048575,
+          0.26353932953981146,
+          0.30083348856530245
+        ],
+        "predicted_probe": [
+          0.6811664846142934,
+          0.697166739682609,
+          0.7346766711447581,
+          0.8339951444438611
+        ],
+        "closer_to_end": [
+          0.7288461538461538,
+          0.7323076923076923,
+          0.8255769230769231,
+          0.8538461538461538
+        ]
+      },
+      "push": {
+        "relative_rmse": [
+          0.2099723625363877,
+          0.21231749076441486,
+          0.24323471435937088,
+          0.2948445958722261
+        ],
+        "predicted_probe": [
+          0.725110847349697,
+          0.771369395647191,
+          0.8292841986331393,
+          0.9783793408291149
+        ],
+        "closer_to_end": [
+          0.9623188405797102,
+          0.947986577181208,
+          0.9285714285714286,
+          0.9057377049180327
+        ]
+      },
+      "no_push": {
+        "relative_rmse": [
+          0.2491071604642633,
+          0.26030018263032473,
+          0.2786733020442804,
+          0.3093887947218586
+        ],
+        "predicted_probe": [
+          0.6780437647082751,
+          0.6875610092406257,
+          0.7111383910107604,
+          0.7633742373917394
+        ],
+        "closer_to_end": [
+          0.7122554067971164,
+          0.7043874891398784,
+          0.7999519692603266,
+          0.8284650630011455
+        ]
+      },
+      "planner": {
+        "spearman": 0.13118146516005022,
+        "recall20": 0.09084526372876493,
+        "regret": 1.44,
+        "best_rate": 0.24,
+        "goal_rate": 0.24,
+        "mean_elite_l1": 1.608,
+        "eligible_top1": 0.24489795918367346
+      },
+      "discrete": {
+        "spearman": 0.443697444564774,
+        "recall20": 0.3115614689021802,
+        "regret": 0.54,
+        "best_rate": 0.66,
+        "goal_rate": 0.66,
+        "mean_elite_l1": 0.7959999999999999,
+        "eligible_top1": 0.673469387755102
+      },
+      "real": {
+        "spearman": 0.5639022264733033,
+        "recall20": 0.43929609869581215,
+        "regret": 0.1,
+        "best_rate": 0.9,
+        "goal_rate": 0.9,
+        "mean_elite_l1": 0.442,
+        "eligible_top1": 0.9183673469387755
+      },
+      "equal_planner": {
+        "spearman": 0.12982874544948142,
+        "recall20": 0.08725641562168927,
+        "regret": 1.46,
+        "best_rate": 0.26,
+        "goal_rate": 0.26,
+        "mean_elite_l1": 1.6079999999999999,
+        "eligible_top1": 0.2653061224489796
+      },
+      "equal_discrete": {
+        "spearman": 0.4523317731810465,
+        "recall20": 0.3455328158257831,
+        "regret": 0.46,
+        "best_rate": 0.68,
+        "goal_rate": 0.66,
+        "mean_elite_l1": 0.6920000000000001,
+        "eligible_top1": 0.673469387755102
+      },
+      "equal_real": {
+        "spearman": 0.5791001891119942,
+        "recall20": 0.45662475785169204,
+        "regret": 0.06,
+        "best_rate": 0.94,
+        "goal_rate": 0.92,
+        "mean_elite_l1": 0.40399999999999997,
+        "eligible_top1": 0.9387755102040817
+      },
+      "paired": {
+        "mixed": {
+          "success_delta": 0.2,
+          "success_ci95": [
+            0.04000000000000001,
+            0.36
+          ],
+          "gains": 14,
+          "losses": 4,
+          "h8_ci95": [
+            -0.2261833574727799,
+            -0.17466506613044283
+          ]
+        },
+        "nano": {
+          "success_delta": -0.26,
+          "success_ci95": [
+            -0.4,
+            -0.12
+          ],
+          "gains": 2,
+          "losses": 15,
+          "h8_ci95": [
+            -0.034545994434816533,
+            0.007157267975268454
+          ]
+        },
+        "nano32": {
+          "success_delta": 0.14,
+          "success_ci95": [
+            -0.040000000000000015,
+            0.32
+          ],
+          "gains": 15,
+          "losses": 8,
+          "h8_ci95": [
+            -0.3709119927412585,
+            -0.3227015519410188
+          ]
+        },
+        "k8_equal": {
+          "success_delta": -0.02,
+          "success_ci95": [
+            -0.14,
+            0.1
+          ],
+          "gains": 4,
+          "losses": 5
+        },
+        "k8_normalized": {
+          "success_delta": -0.12,
+          "success_ci95": [
+            -0.24000000000000002,
+            0.0
+          ],
+          "gains": 2,
+          "losses": 8
+        }
+      },
+      "paired_discrete": {
+        "mixed": {
+          "success_delta": 0.34,
+          "gains": 18,
+          "losses": 1,
+          "success_ci95": [
+            0.2,
+            0.48000000000000004
+          ]
+        },
+        "nano": {
+          "success_delta": -0.18,
+          "gains": 1,
+          "losses": 10,
+          "success_ci95": [
+            -0.30000000000000004,
+            -0.06
+          ]
+        },
+        "nano32": {
+          "success_delta": 0.22,
+          "gains": 13,
+          "losses": 2,
+          "success_ci95": [
+            0.08,
+            0.36
+          ]
+        },
+        "equal": {
+          "success_delta": -0.04,
+          "gains": 4,
+          "losses": 6,
+          "success_ci95": [
+            -0.16,
+            0.08
+          ]
+        }
+      }
+    },
+    "k16": {
+      "solved": 35,
+      "success": 0.7,
+      "final_l1": 0.5400000214576721,
+      "metadata": {
+        "sha256": "b6b0e4289b9881a98d8eaa41fd191c0d8c85570064e23bffa31a146f0f5aa136",
+        "metric_sha256": "1b883d402243000c636062966a414d3b29e17ee508b536a74b354c9531f087cb",
+        "params": 1302625,
+        "metric_params": 2752,
+        "val_probe_l1": 0.6036179696930123,
+        "solved": 35,
+        "equal": 32,
+        "h8": 0.3119090795516968,
+        "seconds_train": 473.7156375539489,
+        "rank": 26.6170580229618
+      },
+      "categorical": {
+        "main": {
+          "solved": 37,
+          "episode_successes": [
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false
+          ],
+          "final_l1": 0.4399999976158142
+        },
+        "equal": {
+          "solved": 38,
+          "episode_successes": [
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false
+          ],
+          "final_l1": 0.30000001192092896
+        }
+      },
+      "normalized_solved": 32,
+      "equal_solved": 32,
+      "equal_final_l1": 0.47999998927116394,
+      "effective_k": 4.287630081176758,
+      "mean_weights": [
+        0.07482630014419556,
+        0.050532687455415726,
+        0.05830753222107887,
+        0.09754332900047302,
+        0.07667098194360733,
+        0.023505404591560364,
+        0.08151160925626755,
+        0.04978661611676216,
+        0.03324711695313454,
+        0.040779050439596176,
+        0.0827842727303505,
+        0.13920074701309204,
+        0.025738639757037163,
+        0.03643002361059189,
+        0.08375564217567444,
+        0.04538008198142052
+      ],
+      "weight_std": [
+        0.08342088758945465,
+        0.1314951777458191,
+        0.09571386128664017,
+        0.22150921821594238,
+        0.1428598165512085,
+        0.03563030809164047,
+        0.1320851445198059,
+        0.09047610312700272,
+        0.07050896435976028,
+        0.13353540003299713,
+        0.14036455750465393,
+        0.16271960735321045,
+        0.05063536763191223,
+        0.1062784343957901,
+        0.13703852891921997,
+        0.09257353097200394
+      ],
+      "curvature": [
+        -0.022183503955602646,
+        -0.016831420361995697,
+        -0.016410963609814644,
+        -0.01651032082736492,
+        -0.010057713836431503,
+        -0.010910410434007645,
+        -0.007087081670761108,
+        -0.0015989597886800766,
+        -0.008184310048818588,
+        0.005018747877329588,
+        0.0047651235945522785,
+        0.01620226725935936,
+        0.004575742874294519,
+        0.014777319505810738,
+        0.012988452799618244,
+        0.01623665913939476
+      ],
+      "all": {
+        "relative_rmse": [
+          0.2520163794877557,
+          0.2576303428490843,
+          0.2733081537307898,
+          0.31190908983290494
+        ],
+        "predicted_probe": [
+          0.6073690763120203,
+          0.6249174219979025,
+          0.6680331915831718,
+          0.7688027747885202
+        ],
+        "closer_to_end": [
+          0.7309615384615384,
+          0.7342307692307692,
+          0.8196153846153846,
+          0.8486538461538462
+        ]
+      },
+      "push": {
+        "relative_rmse": [
+          0.25357041490380106,
+          0.2462593118104591,
+          0.2643573966744155,
+          0.3027267526180606
+        ],
+        "predicted_probe": [
+          0.6163416801861448,
+          0.6520246947913294,
+          0.7258736374536632,
+          0.870657570117798
+        ],
+        "closer_to_end": [
+          0.9594202898550724,
+          0.9446308724832215,
+          0.9083011583011583,
+          0.8852459016393442
+        ]
+      },
+      "no_push": {
+        "relative_rmse": [
+          0.25171301414029423,
+          0.2617904074686387,
+          0.2791390429063069,
+          0.3232032832813474
+        ],
+        "predicted_probe": [
+          0.6067314762426957,
+          0.6214083137040538,
+          0.6536425331005038,
+          0.7189837626400647
+        ],
+        "closer_to_end": [
+          0.7147270854788877,
+          0.7069939183318853,
+          0.797550432276657,
+          0.8307560137457045
+        ]
+      },
+      "planner": {
+        "spearman": 0.11825178256860187,
+        "recall20": 0.08999888544474637,
+        "regret": 1.46,
+        "best_rate": 0.32,
+        "goal_rate": 0.32,
+        "mean_elite_l1": 1.61,
+        "eligible_top1": 0.32653061224489793
+      },
+      "discrete": {
+        "spearman": 0.38222424905468744,
+        "recall20": 0.2794556863750697,
+        "regret": 0.7,
+        "best_rate": 0.62,
+        "goal_rate": 0.62,
+        "mean_elite_l1": 0.9109999999999999,
+        "eligible_top1": 0.6326530612244898
+      },
+      "real": {
+        "spearman": 0.5228989531006786,
+        "recall20": 0.40359543001432646,
+        "regret": 0.08,
+        "best_rate": 0.92,
+        "goal_rate": 0.9,
+        "mean_elite_l1": 0.49,
+        "eligible_top1": 0.9183673469387755
+      },
+      "equal_planner": {
+        "spearman": 0.13018270873040788,
+        "recall20": 0.10180278122902181,
+        "regret": 1.36,
+        "best_rate": 0.24,
+        "goal_rate": 0.24,
+        "mean_elite_l1": 1.5619999999999998,
+        "eligible_top1": 0.24489795918367346
+      },
+      "equal_discrete": {
+        "spearman": 0.4344809650251291,
+        "recall20": 0.3209204313643893,
+        "regret": 0.44,
+        "best_rate": 0.68,
+        "goal_rate": 0.66,
+        "mean_elite_l1": 0.775,
+        "eligible_top1": 0.673469387755102
+      },
+      "equal_real": {
+        "spearman": 0.5671081223392335,
+        "recall20": 0.47021718344660435,
+        "regret": 0.06,
+        "best_rate": 0.94,
+        "goal_rate": 0.92,
+        "mean_elite_l1": 0.379,
+        "eligible_top1": 0.9387755102040817
+      },
+      "paired": {
+        "mixed": {
+          "success_delta": 0.22,
+          "success_ci95": [
+            0.03999999999999999,
+            0.4
+          ],
+          "gains": 18,
+          "losses": 7,
+          "h8_ci95": [
+            -0.21380303679747217,
+            -0.16454876573763597
+          ]
+        },
+        "nano": {
+          "success_delta": -0.24,
+          "success_ci95": [
+            -0.38,
+            -0.12
+          ],
+          "gains": 1,
+          "losses": 13,
+          "h8_ci95": [
+            -0.023894250996367643,
+            0.017820638396111567
+          ]
+        },
+        "nano32": {
+          "success_delta": 0.16,
+          "success_ci95": [
+            -0.020000000000000004,
+            0.33999999999999997
+          ],
+          "gains": 15,
+          "losses": 7,
+          "h8_ci95": [
+            -0.35782688015335706,
+            -0.3137201859872164
+          ]
+        },
+        "k16_equal": {
+          "success_delta": 0.06,
+          "success_ci95": [
+            -0.08,
+            0.2
+          ],
+          "gains": 8,
+          "losses": 5
+        },
+        "k16_normalized": {
+          "success_delta": 0.06,
+          "success_ci95": [
+            -0.02,
+            0.14
+          ],
+          "gains": 4,
+          "losses": 1
+        }
+      },
+      "paired_discrete": {
+        "mixed": {
+          "success_delta": 0.3,
+          "gains": 18,
+          "losses": 3,
+          "success_ci95": [
+            0.14,
+            0.45999999999999996
+          ]
+        },
+        "nano": {
+          "success_delta": -0.22,
+          "gains": 0,
+          "losses": 11,
+          "success_ci95": [
+            -0.34,
+            -0.11950000000000727
+          ]
+        },
+        "nano32": {
+          "success_delta": 0.18,
+          "gains": 13,
+          "losses": 4,
+          "success_ci95": [
+            0.020000000000000004,
+            0.32000000000000006
+          ]
+        },
+        "equal": {
+          "success_delta": -0.02,
+          "gains": 5,
+          "losses": 6,
+          "success_ci95": [
+            -0.14,
+            0.12
+          ]
+        }
+      }
+    }
+  },
+  "k8_vs_previous_predictor": {
+    "old_solved": 21,
+    "old_h8": 0.38215214014053345,
+    "new_solved": 35,
+    "new_h8": 0.30083348856530245,
+    "gains": 16,
+    "losses": 2,
+    "delta": 0.28,
+    "success_ci95": [
+      0.14,
+      0.42000000000000004
+    ]
+  }
+}
