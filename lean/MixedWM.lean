@@ -3,6 +3,9 @@ import MixedWM.Gaussian
 import MixedWM.GaussianTarget
 import MixedWM.Spectral
 import MixedWM.Whitening
+import MixedWM.SoftSpectrum
+import MixedWM.Motion
+import MixedWM.StaticSpread
 import MixedWM.ReadShape
 import MixedWM.Slices
 import MixedWM.Retraction
@@ -21,6 +24,22 @@ import MixedWM.Retraction
 #print axioms MixedWM.theorem3
 #print axioms MixedWM.theorem7
 #print axioms MixedWM.optimum_reached_with_actions
+-- Soft covariance penalty for action-conditioned prediction
+#print axioms MixedWM.spectralFloor_le
+#print axioms MixedWM.weighted_of_prefix
+#print axioms MixedWM.mode_prefix
+#print axioms MixedWM.soft_prediction_lower_bound
+-- Motion moment regularization
+#print axioms MixedWM.motion_bonus_le
+#print axioms MixedWM.copy_le_four_constant
+#print axioms MixedWM.motion_beats_baselines
+#print axioms MixedWM.motion_trace_floor
+#print axioms MixedWM.flat_motion_lower_bound
+-- Static pairwise spread and covariance spectrum
+#print axioms MixedWM.penalty_nonneg
+#print axioms MixedWM.spread_missing_directions
+#print axioms MixedWM.spread_both_signs
+#print axioms MixedWM.spread_spherical_floor
 -- Theorem 4
 #print axioms MixedWM.score_eq_zero_iff
 #print axioms MixedWM.score_gaussian
